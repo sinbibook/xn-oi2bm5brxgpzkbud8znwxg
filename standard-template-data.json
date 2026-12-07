@@ -1,7 +1,7 @@
 {
   "metadata": {
-    "version": "1.3.0",
-    "generatedAt": "2026-12-07T09:24:18.982394868Z",
+    "version": "1.4.0",
+    "generatedAt": "2026-12-07T09:26:16.082996927Z",
     "templateType": "trip_e",
     "propertyId": "dbf6b787-ac80-4cf6-a705-31a286124257",
     "homepageId": "bd030646-6275-4027-a569-ee93934602b7"
@@ -1440,8 +1440,8 @@
                 "title": "your perfect stay",
                 "images": [
                   {
-                    "id": "79833015-f9b8-4c85-aa5c-1e23d5d65bb1",
-                    "url": "https://xn--oi2bm5brxgpzkbud8znwxg.com/assets/images/view/4.webp",
+                    "id": "01a24fd3-3e8b-788f-8535-0fb368f397e3",
+                    "url": "https://jlnjajtcnyqupfaqjerz.supabase.co/storage/v1/object/public/app-images/homepage/bd030646-6275-4027-a569-ee93934602b7/index_closing/1796635573346-7ii8tk602l.jpg",
                     "sortOrder": 0,
                     "description": "",
                     "isSelected": true,
@@ -1627,7 +1627,7 @@
                     {
                       "id": "01a24fd1-75a4-73a8-a6bb-82b4f035af9f",
                       "url": "https://jlnjajtcnyqupfaqjerz.supabase.co/storage/v1/object/public/app-images/homepage/bd030646-6275-4027-a569-ee93934602b7/main_about/1796635456549-5wdpqtyqwh.jpg",
-                      "sortOrder": 2,
+                      "sortOrder": 1,
                       "description": "",
                       "isSelected": true,
                       "blockId": "5dbc3f06-5e68-44dd-a9ff-08c9fb262db3"
@@ -1642,7 +1642,7 @@
                     {
                       "id": "01a24fd1-7633-771e-9a61-aa3684d7f700",
                       "url": "https://jlnjajtcnyqupfaqjerz.supabase.co/storage/v1/object/public/app-images/homepage/bd030646-6275-4027-a569-ee93934602b7/main_about/1796635456563-hfi7b7c2ac.jpg",
-                      "sortOrder": 3,
+                      "sortOrder": 2,
                       "description": "",
                       "isSelected": true,
                       "blockId": "af8bbac2-7466-47a3-9189-738cbab50ddf"
@@ -1657,7 +1657,7 @@
                     {
                       "id": "01a24fd1-7589-76b2-9245-45cb7be09b1a",
                       "url": "https://jlnjajtcnyqupfaqjerz.supabase.co/storage/v1/object/public/app-images/homepage/bd030646-6275-4027-a569-ee93934602b7/main_about/1796635456551-qfskd6s3v5.jpg",
-                      "sortOrder": 4,
+                      "sortOrder": 3,
                       "description": "",
                       "isSelected": true,
                       "blockId": "3a39c9de-32f8-41ee-8a15-8545ab6d058b"
@@ -1672,7 +1672,7 @@
                     {
                       "id": "01a24fd1-75a4-785e-9c25-eb3f5bc910af",
                       "url": "https://jlnjajtcnyqupfaqjerz.supabase.co/storage/v1/object/public/app-images/homepage/bd030646-6275-4027-a569-ee93934602b7/main_about/1796635456555-pmh860tw2q.jpg",
-                      "sortOrder": 5,
+                      "sortOrder": 4,
                       "description": "",
                       "isSelected": true,
                       "blockId": "02268a66-74f5-4f69-b493-4b3c296c9782"
@@ -1685,9 +1685,9 @@
                   "title": "your perfect stay",
                   "images": [
                     {
-                      "id": "3321c258-6d3e-40c3-8cf9-de0ea5bcad1e",
-                      "url": "https://xn--oi2bm5brxgpzkbud8znwxg.com/assets/images/view/1.webp",
-                      "sortOrder": 1,
+                      "id": "01a24fd3-3e4b-72ce-abd5-58f4e485cbac",
+                      "url": "https://jlnjajtcnyqupfaqjerz.supabase.co/storage/v1/object/public/app-images/homepage/bd030646-6275-4027-a569-ee93934602b7/main_about/1796635573346-y3tdr8659u.jpg",
+                      "sortOrder": 5,
                       "description": "",
                       "isSelected": true,
                       "blockId": "2faf7c41-8515-4b4b-96b2-d84627ac271e"
