@@ -1,7 +1,7 @@
 {
   "metadata": {
-    "version": "1.4.0",
-    "generatedAt": "2026-12-07T09:26:16.082996927Z",
+    "version": "1.5.0",
+    "generatedAt": "2026-12-07T09:27:39.007161144Z",
     "templateType": "trip_e",
     "propertyId": "dbf6b787-ac80-4cf6-a705-31a286124257",
     "homepageId": "bd030646-6275-4027-a569-ee93934602b7"
@@ -1480,10 +1480,10 @@
                     "blockId": null
                   },
                   {
-                    "id": "d294084f-dc37-43f5-9ba6-817633ea2f24",
-                    "url": "https://xn--oi2bm5brxgpzkbud8znwxg.com/assets/images/view/2.webp",
+                    "id": "01a24fd4-7fd4-7c35-9d20-282833f7cfc6",
+                    "url": "https://jlnjajtcnyqupfaqjerz.supabase.co/storage/v1/object/public/app-images/homepage/bd030646-6275-4027-a569-ee93934602b7/index_essence/1796635655286-bq7hntpkgd.webp",
                     "sortOrder": 3,
-                    "description": "포천 우리 키즈 풀빌라만의 특별한 자연 속 휴식",
+                    "description": "마음껏 뛰어놀 수 있는 야외 놀이터",
                     "isSelected": true,
                     "blockId": null
                   }
