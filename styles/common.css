@@ -1,0 +1,492 @@
+@charset "utf-8";
+
+/* ========================== 초기화 [s] */
+html, body, div, span, applet, object, iframe,h1, h2, h3, h4, h5, h6, p, blockquote, pre,a, abbr, acronym, address, big, cite, code,del, dfn, em, img, ins, kbd, q, s, samp,small, strike, strong, sub, sup, tt, var,b, u, i, center,dl, dt, dd, ol, ul, li,fieldset, form, label, legend,table, caption, tbody, tfoot, thead, tr, th, td,article, aside, canvas, details, embed, figure, figcaption, footer, header, hgroup, menu, nav, output, ruby, section, summary,time, mark, audio, video{margin:0;padding:0;border:0;font-size:100%;font:inherit;vertical-align:baseline}
+article, aside, details, figcaption, figure, footer, header, hgroup, menu, nav, section{display:block}
+body{line-height:1;font-family:var(--font-ko-main)}
+ol, ul, dl, dt, dd{list-style:none}
+blockquote, q{quotes:none}
+blockquote:before, blockquote:after,q:before, q:after{content:'';content:none}
+table{border-collapse:collapse;border-spacing:0}
+input, button{margin:0;padding:0;font-family:var(--font-ko-main)}
+input[type="submit"]{cursor:pointer}
+button{cursor:pointer}
+textarea, select{font-family:var(--font-ko-main)}
+select{margin:0}
+a{color:var(--color-secondary);text-decoration:none}
+label, input, button, select, img{vertical-align:middle}
+body{font-size:0.81em}
+*, :after, :before{box-sizing:border-box}
+*{-webkit-text-size-adjust:none}
+.sound_only{display:inline-block !important;position:absolute;top:0;left:0;margin:0 !important;padding:0 !important;font-size:0;line-height:0;border:0 !important;overflow:hidden !important}
+
+:root{--mainsize:1200px}
+/* ========================== 초기화 [e] */
+
+/* ========================== HEADER */
+#sh_wrapper{position:relative;width:100%;font-size:15px;font-weight:400;color:#777;line-height:1.8;word-break:keep-all;font-family:var(--font-ko-sub)}
+#sh_hd{position:relative;z-index:20;width:100%}
+#sh_hd.sub{position:absolute}
+
+#shGnb{display:flex;align-items:center;position:absolute;left:50%;transform:translateX(-50%);width:100%;height:90px;max-width:1400px}
+.sh_lnb_bg{display:none;position:absolute;top:0;left:0;width:100%;height:550px;background-color:#fff}
+
+/* 로고*/
+.sh_logo {position:relative;width:140px;}
+.sh_logo img {width:100%;height:auto;display:block;}
+.sh_logo .logo-pc {display:block;transition:opacity .2s;}
+.sh_logo .logo-m {display:none;}
+
+/* header.on 상태일 때 */
+#shGnb.on .sh_logo .logo-pc {display:none;}
+#shGnb.on .sh_logo .logo-m {display:block;}
+
+/* 헤더 주입 직후 ~ 매퍼가 src 를 넣기 전까지는 src 없는 <img> 가
+   깨진 이미지 아이콘 + alt("로고") 로 깜박이므로 숨긴다 */
+img[data-logo]:not([src]),
+img[data-logo][src=""] {visibility:hidden;}
+
+/* 메뉴 오픈(#shGnb.on) 시 로고도 대메뉴 텍스트와 동일하게 secondary 색으로 전환.
+   업체별 컬러 로고 파일이 따로 없으므로, 로고 이미지의 알파를 mask 로 써서
+   --color-secondary 를 칠한다. --logo-src / data-logo-ready 는 header-footer-mapper 가 주입 */
+html[data-logo-ready] .sh_logo .logo-pc,
+html[data-logo-ready] .sh_logo .logo-m {position:absolute;left:0;top:0;width:100%;}
+html[data-logo-ready] .sh_logo .logo-pc {position:static;}
+html[data-logo-ready] .sh_logo .logo-m {
+    display:block;opacity:0;transition:opacity .2s;
+    background-color:var(--color-secondary);
+    -webkit-mask:var(--logo-src) no-repeat center / contain;
+    mask:var(--logo-src) no-repeat center / contain;
+}
+html[data-logo-ready] .sh_logo .logo-m img {visibility:hidden;}
+html[data-logo-ready] #shGnb.on .sh_logo .logo-pc {display:block;opacity:0;}
+html[data-logo-ready] #shGnb.on .sh_logo .logo-m {opacity:1;}
+
+/*header*/
+#shGnb .sh_nav ul,
+#shGnb .sh_nav ul .depth1, {position:absolute;left:50%;top:50%;transform:translate(-50%, -50%);width:max-content}
+#shGnb .sh_nav {position:relative;z-index:90; text-align:center; font-size:0; display:block;padding-left:150px}
+#shGnb .sh_nav:after {content:'';display:block;clear:both;}
+#shGnb .sh_nav ul,
+#shGnb .sh_nav ul .depth1 {display:inline-block;vertical-align:middle;font-size:15px;position:relative;}
+#shGnb .sh_nav ul .depth1 .depth1_a {line-height:6.25;display:block;padding:0 61px;transition:none;letter-spacing:0; text-transform:uppercase;}
+#shGnb .sh_nav ul .depth1 .depth1_a span{display: block;font-weight: 400;color: #fff;transition: all .2s;font-family: var(--font-en-main), var(--font-ko-sub);}
+#shGnb.on .sh_nav ul .depth1 .depth1_a span{color:var(--color-secondary);}
+#shGnb .sh_nav ul .depth1 .depth_box {display: block; position: absolute;left: 50%;transform: translateX(-50%);min-width: 100%; width: max-content;max-width:220px;min-height: 145px;max-height:440px;overflow-y:auto;overflow-x:hidden;}
+#shGnb .sh_nav ul .depth1 .depth_box.on {max-height:440px;opacity:1;}
+/* 동적 메뉴(rooms/special)가 많을 때 소메뉴 스크롤바 */
+#shGnb .sh_nav ul .depth1 .depth_box::-webkit-scrollbar {width:4px;}
+#shGnb .sh_nav ul .depth1 .depth_box::-webkit-scrollbar-thumb {background:#ccc;border-radius:4px;}
+#shGnb .sh_nav ul .depth1 .depth_box::-webkit-scrollbar-track {background:transparent;}
+#shGnb .sh_nav ul .depth1 .depth_box li {font-size:14px;line-height:1;padding:7px 0;color:var(--color-secondary);}
+#shGnb .sh_nav ul .depth1 .depth_box li + li {margin-top:5px;}
+#shGnb .sh_nav ul .depth1 .depth_box li a {display: none; line-height: 1.8;text-align: center;color: #999;transition: all .2s;}
+/* 객실명이 길어도 옆 대메뉴를 침범하지 않게 한 줄 말줄임 (전체 이름은 a 의 title 로) */
+#shGnb .sh_nav ul .depth1 .depth_box li a {max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+#shGnb .sh_nav ul .depth1 .depth_box li a:hover{color:red}
+#shGnb.on .sh_nav ul .depth1 .depth_box li a {color:#999;display:block}
+
+
+#shGnb .sh_nav .sh_nav01 {float:left;}
+#shGnb .sh_nav .sh_nav02 {float:right;}
+#shGnb .sh_nav_bg{position:absolute;left:0;top:100%;right:0;background:rgba(179,158,145,0.5);z-index:50;overflow:hidden;height: 0;box-sizing: border-box;height:0;transition:all .5s;}
+#shGnb .sh_nav_bg.on {height:500px;}
+
+
+/* 대분류  */
+#shGnb.on .sh_tip{color:var(--color-secondary)}
+
+/* 소분류 */
+#shGnb .sh_lnb_s{}
+#shGnb .sh_lnb_s li a{display:block;line-height:1.8;text-align:center;color:#999;transition:all .2s}
+#shGnb .sh_lnb_s li a:hover{color:var(--color-secondary)}
+
+/* 예약하기 버튼 */
+#shGnb .sh_tip{position:absolute;right:0;font-size:14px;color:#fff;font-family:var(--font-en-main)}
+#shGnb .sh_tip span{padding:0 15px;transition:0.2s}
+#shGnb .sh_tip:hover span{padding:0 25px}
+
+/* ybs 버튼 */
+#shGnb .ybs{position:absolute;right:10%;font-size:14px;color:#fff;font-family:var(--font-en-main)}
+#shGnb .ybs span{padding:0 15px;transition:0.2s}
+#shGnb .ybs:hover span{padding:0 25px}
+
+/* 네이버·인스타그램 버튼 (homepage.socialLinks.blog / instagram) — 값이 없으면 매퍼가 숨김 클래스를 유지한다 */
+.hidden-social-link{display:none!important}
+/* PC: ( YBS ) 왼쪽 같은 줄 — YBS right:10% + YBS 폭 68px + 간격 12px. 로고 높이 26px, 인스타는 비율 유지(122×126) */
+#shGnb .sh_sns{position:absolute;right:calc(10% + 80px);top:50%;transform:translateY(-50%);display:flex;align-items:center;gap:10px}
+#shGnb .sh_sns a,
+#topmenuM .m_sns a{display:block;line-height:0}
+#shGnb .sh_sns img,
+#topmenuM .m_sns img{display:block;width:auto;height:26px}
+/* 소셜이 보일 때만(매퍼가 루트에 찍는 data-social="on") 대메뉴 좌우 여백을 줄여 YBS 왼쪽에 자리를 만든다.
+   여백을 줄이지 않으면 TRAVEL 이 켜진 사이트에서 TRAVEL 글자와 소셜이 겹친다 (61px → 40 / 28 / 15px).
+   depth1_a 는 transition:none 이라 매핑 직후 여백이 튀지 않는다. */
+[data-social='on'] #shGnb .sh_nav ul .depth1 .depth1_a{padding:0 40px}
+@media (max-width:1280px){
+[data-social='on'] #shGnb .sh_nav ul .depth1 .depth1_a{padding:0 28px}
+}
+@media (max-width:1199px){
+[data-social='on'] #shGnb .sh_nav ul .depth1 .depth1_a{padding:0 15px}
+}
+
+/* 반응형 메뉴 [s] */
+#topmenuM{display:none;position:relative;width:100%;min-height:66px;padding:15px 15px 15px 15px;line-height:1.8;font-family:var(--font-ko-main);font-weight:400}	
+/* 로고 */
+#m_logo{position:relative}
+#m_logo a{display:inline-block}
+/* 전화걸기 */
+#topmenuM .tel{display:block;position:absolute;right:15px;top:10px;width:45px;height:45px;border-radius:50%;font-size:20px;text-align:center;line-height:40px;color:#fff;background-color:#978468}
+
+/* 상단 버튼 및 오픈메뉴 */
+#m_navBtn{position:absolute;top:25px;right:15px;z-index:5;width:24px;height:30px}
+/* 네이버·인스타그램 버튼 — 햄버거 바로 왼쪽 (햄버거 세로 중심 40px 에 맞춤). 메뉴가 열리면 패널(z-index 6) 아래로 가려진다 */
+#topmenuM .m_sns{position:absolute;right:53px;top:27px;z-index:3;display:flex;align-items:center;gap:10px}
+#m_navBtn span{display:block;position:relative;top:50%;transform:translateY(-50%);width:100%;height:2px;background-color:#fff}
+#m_navBtn span.on:before, #m_navBtn span.on:after{background-color:#000}
+#m_navBtn span:before, #m_navBtn span:after{display:block;content:"";position:absolute;top:-8px;width:24px;height:2px;background-color:#fff;transition:all .1s}
+#m_navBtn span:after{top:8px}
+#m_navBtn.on{position:fixed}
+#m_navBtn.on span{background-color:transparent}
+#m_navBtn.on span:before{top:0;transform:rotate(45deg)}
+#m_navBtn.on span:after{top:0;transform:rotate(-45deg)}
+#mnavWrap{display:none;position:fixed;left:0;top:0;z-index:4;width:100%;height:100%;background-color:rgba(0,0,0,.7)}
+#mnavWrap .inner{overflow-y:scroll;opacity:0;position:fixed;right:-40px;top:0;z-index:6;min-width:300px;width:75%;height:100%;padding:60px 0;background-color:#fff;transition:all .1s}
+#mnavWrap.on .inner{opacity:1;right:0;transition:all .4s}
+#mnavWrap .inner:before, #mnavWrap .inner:after{opacity:0;display:block;position:fixed;top:0;right:-40px;z-index:1;content:"";min-width:300px;width:70%;height:60px;background-color:#fff;transition:all .1s}
+#mnavWrap .inner:after{top:auto;bottom:0}
+#mnavWrap.on .inner:before, #mnavWrap.on .inner:after{opacity:1;right:0;transition:all .4s}
+#mnavWrap .inner .mo_hd_copy{position:fixed;left:0;bottom:15px;z-index:2;min-width:300px;width:70%;font-size:12px;text-align:center;color:#888}
+#mnavWrap .user_tip{padding:10px 20px;background-color:#f5f5f5}
+#mnavWrap .user_tip li{display:inline-block}
+#mnavWrap .user_tip li+li{margin-left:10px}
+/* 대분류 */
+#topmenuM .inner .aside_box .depth1{display:block;position:relative;width:100%;height:52px;padding:0 20px;border:none;border-bottom:1px solid #ddd;background:none;font-size:16px;line-height:52px;color:var(--color-secondary);text-align:left;font-family:var(--font-ko-main);font-weight:500}
+#topmenuM .inner .aside_box .depth1:after{content: ""; position: absolute;top: 50%;right: 20px;transform: translateY(-50%); width: 16px;height: 11px;
+background-image: url(../images/icon_down.png);background-repeat: no-repeat; background-position: 0 0;transition: all 0.3s;}
+#topmenuM .inner .aside_box  .depth1.on:after{transform: rotate(180deg);}
+/* 소분류 */
+#topmenuM .inner .aside_box .depth_list{display:none;padding:15px 20px;border-bottom:1px solid #ddd;background-color:#f2f3f5}
+#topmenuM .inner .aside_box .depth_list li a{font-size:14px;color:#777}
+
+/* ========================== PROGRESS BAR */
+.swiper-progress-bar{position:relative;width:90px;height:1px;margin-right:10px}
+.slide_progress-bar{opacity:0;position:absolute;left:0;right:0;width:100%;height:1px;background:rgba(255,255,255,0.3)}
+.slide_progress-bar:after{content:"";position:absolute;top:0;left:0;width:0;height:100%;background:#fff}
+.swiper-progress-bar.active .slide_progress-bar{opacity:1}
+.swiper-progress-bar.animate .slide_progress-bar{transition:width 3.5s linear;width:100%}
+.swiper-progress-bar.animate .slide_progress-bar:after{transition:width 3.5s linear;width:100%}
+
+@media (max-width: 1440px) {
+  .swiper-progress-bar{width:75px}
+}
+@media (max-width: 768px) {
+  .swiper-progress-bar{width:65px}
+}
+@media (max-width: 480px) {
+  .swiper-progress-bar{width:55px}
+}
+
+/* ========================== CONTAINER */
+/* ⚠️ 원래 `url(../img/common/bg.jpg)` 반복 배경이 있었으나 `img/` 디렉터리가
+   저장소에 한 번도 커밋된 적이 없어 전 페이지에서 404 가 났다(git 이력 확인).
+   원본 출처도 남아 있지 않아 복원이 불가능해 죽은 참조를 제거한다.
+   텍스처가 필요해지면 `img/common/bg.jpg` 를 추가하고 아래 두 선택자에 되살린다:
+     #sh_section / #sh_container .section */
+#sh_container{position:relative;width:100%;z-index:4;}
+#sh_container_wrapper{position:relative;width:100%}
+#sh_container_wrapper:after{display:block;visibility:hidden;clear:both;content:""}
+
+
+/* ========================== CONTENT */
+#sh_content{position:relative;z-index:4;max-width:1200px;min-height:500px;padding:0;margin:70px auto 80px;line-height:1.6;color:#888;zoom:1}
+#sh_content:after{display:block;visibility:hidden;clear:both;content:""}
+
+
+
+
+/* ========================== FOOTER */
+#sh_ft{overflow:hidden;width:100%;height:380px;font-size:15px;line-height:1.6;color:rgba(255, 255, 255, 0.3);background:var(--color-secondary);font-family:var(--font-ko-sub)} 
+#sh_ft .flex{display:flex;align-items:flex-start;height:100%}
+#sh_ft .left{display:flex;flex-direction:column;justify-content:space-between;width:60%;height:100%;padding:105px 20px 45px 210px}
+#sh_ft .left .menu > a.ft-logo{display:inline-block;width:140px}
+#sh_ft .left .menu > a.ft-logo img{width:100%;height:auto;display:block}
+#sh_ft .left .menu .ft_nav{padding-top:60px}
+#sh_ft .left .menu .ft_nav > ul{display:flex;align-items:flex-start;gap:60px}
+#sh_ft .left .menu .ft_nav > ul > li{display:flex;align-items:flex-start;flex-direction:column;gap:15px}
+#sh_ft .left .menu .ft_nav > ul > li > a{color:rgba(255, 255, 255, 0.3);font-size:15px;font-family:var(--font-en-main), var(--font-ko-sub);transition:0.2s}
+#sh_ft .left .menu .ft_nav > ul > li > a:hover{color:rgba(255, 255, 255, 0.8)}
+#sh_ft .left .menu .ft_nav > ul > li .ft_smenu li a{font-size:14px;color:rgba(255, 255, 255, 0.3);transition:0.2s}
+#sh_ft .left .menu .ft_nav > ul > li .ft_smenu li a:hover{color:rgba(255, 255, 255, 0.8)}
+#sh_ft .left .menu .copy{font-family:var(--font-en-main)}
+#sh_ft .right{display:flex;flex-direction:column;justify-content:space-between;gap:60px;width:40%;height:100%;padding:105px 0 0 0;border-left:1px solid rgba(255, 255, 255, 0.1)}
+#sh_ft .right .top{padding-left:60px}
+#sh_ft .right .cs{padding-bottom:40px;color: rgba(255, 255, 255, 0.75);}
+#sh_ft .right .cs p b{display:inline-block;padding-right:25px;font-size:15px;font-weight:600}
+#sh_ft .right .cs p+p{margin-top:10px}
+/* 전화번호가 여러 개일 때 라벨 옆 첫 번호 아래로 줄바꿈해 노출.
+   #sh_ft 는 고정 높이(380px)라 늘어난 줄만큼 상단 여백을 줄인다.
+   .has-multi-phone 은 번호가 2개 이상일 때만 붙으므로 1개일 때 레이아웃은 그대로 유지된다. */
+#sh_ft.has-multi-phone .left{padding-top:75px}
+#sh_ft.has-multi-phone .right{padding-top:75px}
+#sh_ft .right .cs p [data-footer-phone]{display:inline-block;vertical-align:top}
+#sh_ft .right .cs p [data-footer-phone] .phoneItem{display:block}
+#sh_ft .right .cs p [data-footer-phone] .phoneItem+.phoneItem{margin-top:4px}
+#sh_ft .right .add{font-size:14px;line-height:1.8;word-break:keep-all}
+#sh_ft .right .admin{display:flex;align-items:center;gap:30px;height:105px;padding-left:60px;border-top:1px solid rgba(255, 255, 255, 0.1)}
+#sh_ft .right .admin a{font-size:15px;font-weight:300;color:rgba(255, 255, 255, 0.2);font-family:var(--font-en-main)}
+#sh_ft .right .admin a:hover{color:rgba(255, 255, 255, 0.8)}
+#sh_ft .right .pop{display:flex;align-items:center;gap:30px;padding:26px 0 0}
+#sh_ft .right .pop a{color:rgba(255, 255, 255, 0.2);transition:0.2s}
+#sh_ft .right .pop a:hover{color:rgba(255, 255, 255, 0.8)}
+
+/* ========================== QUICKLIST */
+#quick_bnr{display:none;position:fixed;right:-80px;top:50%;z-index:20;transform:translateY(-50%);text-align:center;font-size:12px;letter-spacing:-.3px;transition:right .4s;font-family:var(--font-ko-main);font-weight:500}
+#quick_bnr.fixed{right:10px}
+#quick_bnr .tit{padding:15px 0;font-size:12px;font-weight:700;color:#fff;background-color:var(--color-secondary)}
+#quick_bnr .tit p{padding-top:7px}
+
+/* 링크 */
+#quick_bnr .links{border-left:1px solid #e1e1e1;border-right:1px solid #e1e1e1}
+#quick_bnr .links > li{position:relative;border-bottom:1px solid #e1e1e1;color:#999;background-color:rgba(255,255,255,.95)}
+#quick_bnr .links > li.tel{padding:10px 0}
+#quick_bnr .links > li.tel span{font-size:14px;line-height:17px;color:var(--color-secondary);font-family:var(--font-ko-main);font-weight:900}
+#quick_bnr .links > li > p, #quick_bnr .links > li > a p{padding-top:5px}
+#quick_bnr .links > li > a{display:block;padding:10px 0;color:#999;transition:all .2s}
+#quick_bnr .links > li img{width: 55%;margin: 0 8px;}
+#quick_bnr .kakao_pc{display:block}
+#quick_bnr .kakao_pc p{display:none;flex-direction:column;justify-content:center;align-items:center;height:68px}
+#quick_bnr .kakao_pc p span{margin-top:5px}
+#quick_bnr .kakao_mo{display:none}
+#quick_bnr .kakao_mo i{font-size:17px!important}
+
+/* 상단으로 */
+#quick_bnr .toTop{width:46px;height:46px;margin:12px auto;border-radius:50%;border:1px solid #e1e1e1;font-size:10px;line-height:1.6;color:#999;background-color:rgba(255,255,255,.95);transition:color .2s;font-family:var(--font-ko-main);font-weight:500}
+#quick_bnr .toTop i{display:block;font-size:12px}
+
+/* 지금예약 */
+#fix_resv{opacity:0;display:none;position:fixed;right:0;bottom:58px;z-index:50;height:50px;margin-right:-10px;padding:0 15px 0 20px;border-radius:30px 0 0 30px;font-size:14px;text-align:center;line-height:52px;color:#fff;background-color:#978468;box-shadow:5px 5px 5px rgba(0,0,0,.2);transition:all .2s;font-family:var(--font-ko-main);font-weight:500}
+#fix_resv i{padding-left:8px;font-size:13px}
+#fix_resv.active{opacity:1;margin-right:0}
+
+/* 반응형 [s] */
+@media (hover:hover){
+#quick_bnr .links > li > a:hover{color:var(--color-secondary)}
+}
+@media (max-width:1640px){
+#sh_ft .left .menu .ft_nav > ul{gap:10px}
+#sh_ft .left .menu .ft_nav > ul > li{width:calc(100% / 6)}
+#sh_ft .left{padding:105px 20px 45px 55px}
+#sh_ft .right .top{padding:0 20px 0 40px}
+#sh_ft .right .admin{padding-left:40px}
+}
+@media (max-width:1024px){
+#shGnb{display:none}
+#topmenuM{display:block;position:absolute;border-bottom:1px solid rgb(255, 255, 255, 0.2)}
+#sh_ft{height:583px;font-size:14px}
+#sh_ft .left{padding:80px 0 40px 30px;}
+#sh_ft .left .menu .ft_nav{padding-top:30px}
+#sh_ft .left .menu .ft_nav > ul{flex-wrap:wrap;gap:35px}
+#sh_ft .left .menu .ft_nav > ul > li{width:calc(100% / 4)}
+#sh_ft .right{padding:80px 0 0 0}
+#sh_ft .right .top{padding:0 10px 0 30px}
+#sh_ft .right .pop{padding-top:108px}
+#sh_ft .right .add{font-size:13px}
+#quick_bnr{display:flex;flex-wrap:wrap;position:relative;width:100%;right:auto!important;top:auto;z-index:1;transform:none;background-color:#20231f;border-bottom:1px solid rgba(255,255,255,.1)}
+#quick_bnr.main{display:flex}
+#quick_bnr .tit{display:none}
+#quick_bnr .toTop{display:none}
+#quick_bnr .links{display:flex;justify-content:space-around;width:100%;border:none}
+#quick_bnr .links+.links{background-color:rgba(0,0,0,.12)}
+#quick_bnr .links > li{border:none;background:none}
+#quick_bnr .links > li a{display:flex;flex-direction:column;justify-content:center;height:68px;padding:0;color:#fff}
+#quick_bnr .links > li a p{padding-top:8px}
+#quick_bnr .links > li.tel{display:none}
+#quick_bnr .links > li .blog{font-size:12px;font-style:normal;font-family:var(--font-ko-main);font-weight:700}
+#quick_bnr .kakao_pc{display:none}
+#quick_bnr .kakao_mo{display:block}
+#quick_bnr .links > li > a:hover{color:#fff}
+}
+@media (max-width:768px){
+#sh_ft{height:auto;font-size:13px}
+#sh_ft .flex{flex-direction:column}
+#sh_ft .left{padding:60px 0 0 0;gap:45px;width:100%;text-align:center}
+#sh_ft .left .menu .ft_nav > ul{flex-wrap:nowrap;gap:0px;justify-content:space-evenly}
+#sh_ft .left .menu .ft_nav > ul > li{width:calc(100% / 7);align-items:center;text-align:center}
+#sh_ft .left .menu .ft_nav > ul > li > a{font-size:14px}
+#sh_ft .left .menu .ft_nav > ul > li .ft_smenu li a{font-size:13px}
+#sh_ft .right{padding:30px 0 0 0;gap:30px;width:100%;text-align:center;border-left:none}
+#sh_ft .right .top{padding:0px}
+#sh_ft .right .cs{padding-bottom:30px}
+#sh_ft .right .cs p b{padding-right:15px;font-size:14px}
+#sh_ft .right .pop{justify-content:center;padding:20px 0}
+#sh_ft .right .add{padding:0 10px}
+#sh_ft .right .admin{justify-content:end;padding-left:0px;padding-right:20px;height:55px}
+}
+@media (max-width:480px){
+#m_logo img{width:130px;}
+#sh_hd.sub #topmenuM{position:relative;background-color:rgba(0,0,0, 0.7)}
+#sh_hd.sub{position:relative;}
+#sh_ft .left .menu .ft_nav{display:none}
+#sh_ft .left{padding:50px 0 0 0;gap:20px}
+#sh_ft .right{padding:20px 0 0 0;gap:20px}
+#sh_ft .right .cs{padding-bottom:20px}
+#sh_ft .right .cs p+p{margin-top:8px}
+#sh_ft .right .pop{padding:10px 0}
+#sh_ft .right .admin{padding-right:15px;gap:25px}
+#sh_ft .right .admin a{font-size:14px}
+#fix_resv{display:block}
+}
+@media (max-width:380px){
+#sh_ft .left{padding:40px 0 0 0;gap:15px}
+#sh_ft .right{padding:15px 0 0 0;gap:15px}
+#sh_ft .right .cs{padding-bottom:15px}
+#sh_ft .right .cs p+p{margin-top:5px}
+#sh_ft .right .cs p b{padding-right:12px}
+#sh_ft .right .admin{padding-right:10px;gap:20px;height:45px}
+#sh_ft .right .admin a{font-size:13px}
+}
+/* 반응형 [e] */
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+/* ========================== Image Placeholder Styles */
+.empty-image-placeholder {
+    display: block;
+    width: 100%;
+    height: auto;
+    min-height: 200px;
+    background-color: #f0f0f0;
+    object-fit: contain;
+}
+
+#sh_ft [data-logo].empty-image-placeholder {
+    min-height: 100px;
+}
+
+/* 예약하기 — 모바일 전용(`for_m`). 위치·크기는 전 템플릿 공통 규격이다. */
+.ft_btn_reserve.on {
+  position: fixed;
+  bottom: 80px;
+  right: 7px;
+  z-index: 999;
+}
+
+.ft_btn_reserve.on > a > img {
+  width: 75px;
+  height: 75px;
+}
+
+/* ============================================================
+   우측 하단 플로팅 버튼 — 상담하기 + 예약하기
+   ============================================================ */
+
+/* 예약하기(bottom:80px) 아래에 깔린다.
+   ⚠️ 노출 여부는 매퍼가 정한다 — 총판A(`partnerType === 'distributor_a'`)이고
+      `tripPropertyId` 가 있을 때만 뜬다. PC·모바일 모두 해당한다. */
+#talk_custom_button {
+  position: fixed;
+  right: 7px;
+  bottom: 6px;
+  cursor: pointer;
+  z-index: 999;
+}
+
+#talk_custom_button img {
+  width: 75px;
+  height: 75px;
+  display: block;
+}
+
+/* ⚠️ 상담하기가 빠지면(총판B / 판매대행 / tripPropertyId 없음) 예약하기 아래가
+   빈 채로 떠 있게 된다. 매퍼가 루트에 찍는 `data-consult` 로 바닥에 붙인다.
+   예약하기 자체는 파트너 타입과 무관하게 `.for_m` 미디어쿼리로만 갈린다. */
+[data-consult='off'] .ft_btn_reserve.on {
+  bottom: 6px;
+}
+
+/* ── 푸터 농어촌민박사업자 이미지 (템플릿 확장) ─────────────────────
+   customFields.footer.ruralStayMark 가 있을 때만 매퍼가 노출한다(마크업 기본 숨김).
+   우측 정보 칸 맨 위(예약문의 위)에 정보 텍스트와 같은 정렬로 둔다.
+   세로형(마크 + 신고번호 박스)이라 폭을 고정(PC 180px / 모바일 160px)하고 높이는 비율에 맡긴다.
+   신고번호가 읽히도록 모바일에서도 160px 아래로 줄이지 않는다. 단 여러 장(최대 3장)은 한 줄에 두고, 칸이 모자라면 매퍼가 장마다 max-width 를 나눠 함께 줄인다.
+   #sh_ft 는 PC 380px / 태블릿 583px 고정 높이라 이미지가 들어가면 넘친다.
+   매퍼가 붙이는 .has-rural-stay-mark 일 때만 높이를 내용에 맡기고(기존 높이는 최소값으로 유지)
+   좌우 칸을 늘려 좌측 copyright 가 바닥에 붙는 기존 배치를 지킨다. */
+#sh_ft .ft_rural_stay_mark_wrap {
+  display: flex;
+  justify-content: flex-start;
+  padding-bottom: 24px;
+}
+#sh_ft .ft_rural_stay_mark {
+  display: block;
+  width: 180px;
+  height: auto;
+  max-width: 100%;
+  object-fit: contain;
+}
+@media (max-width: 768px) {
+  #sh_ft .ft_rural_stay_mark {
+    width: 160px;
+  }
+}
+@media (min-width: 769px) {
+  #sh_ft.has-rural-stay-mark {
+    height: auto;
+  }
+  #sh_ft.has-rural-stay-mark .flex {
+    height: auto;
+    min-height: 380px;
+    align-items: stretch;
+  }
+  #sh_ft.has-rural-stay-mark .left,
+  #sh_ft.has-rural-stay-mark .right {
+    height: auto;
+  }
+  #sh_ft.has-rural-stay-mark .right {
+    padding-bottom: 45px;
+  }
+}
+@media (min-width: 769px) and (max-width: 1024px) {
+  #sh_ft.has-rural-stay-mark .flex {
+    min-height: 583px;
+  }
+  #sh_ft.has-rural-stay-mark .right {
+    padding-bottom: 40px;
+  }
+}
+@media (max-width: 768px) {
+  #sh_ft .ft_rural_stay_mark_wrap {
+    justify-content: center;
+    padding-bottom: 20px;
+  }
+}
