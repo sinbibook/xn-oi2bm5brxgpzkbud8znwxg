@@ -112,6 +112,27 @@
     return selected ? selected.url : (logos[0] ? logos[0].url : '');
   };
 
+  // 메뉴가 열려 헤더가 흰 배경이 될 때 쓰는 컬러 로고 (원본 b_logo.png).
+  //   1) customFields.pages.index.sections[0].signature.images[isSelected] — 백오피스 홈 > 특색 섹션, E형 화면이 쓰지 않는 칸 (J·KIDS2 의 흰 로고 칸과 같은 방식)
+  //   2) 로고 칸에 올린 이미지 중 대표로 선택되지 않은 첫 번째 — 어드민 미리보기는 대표 로고만 넘겨서 배포된 사이트에서만 보인다
+  // 둘 다 없으면 ''.
+  BaseDataMapper.prototype.getColorLogo = function () {
+    var hp = this.getHomepage();
+    var index = this.getPages().index;
+    var section = (index && index.sections && index.sections[0]) || {};
+    var slot = ((section.signature || {}).images || []).filter(function (i) {
+      return i && i.url && i.isSelected;
+    })[0];
+    if (slot) return slot.url;
+
+    var logos = (hp.images && hp.images[0] && hp.images[0].logo) || [];
+    var main = this.getLogo();
+    var others = logos.filter(function (l) {
+      return l && l.url && !l.isSelected && l.url !== main;
+    }).sort(function (a, b) { return (a.sortOrder || 0) - (b.sortOrder || 0); });
+    return others.length ? others[0].url : '';
+  };
+
   // realtimeBookingId 는 "실시간예약링크" 같은 플레이스홀더/설명 문구가 그대로 들어올 수 있다.
   // 그걸 href 로 쓰면 상대경로로 해석돼 404 페이지로 이동하므로,
   // 실제 URL 로 보일 때만 링크로 취급하고 그 외에는 '#!'(비활성) 로 처리한다.
